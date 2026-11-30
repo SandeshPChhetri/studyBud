@@ -1,0 +1,14 @@
+.git
+.github
+__pycache__/
+*.pyc
+venv/
+.venv/
+env/
+.env
+db.sqlite3
+staticfiles/
+.vscode/
+.idea/
+*.dot
+myapp_models.png
