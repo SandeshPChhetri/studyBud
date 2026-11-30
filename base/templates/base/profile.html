@@ -1,0 +1,48 @@
+{% extends 'main.html'%} {%block content%}
+
+  <main class="profile-page layout layout--3" style="background-image: url('https://images.unsplash.com/photo-1625014053925-88bef4805a76?q=80&w=1364&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'); background-size: cover; margin-top: 1px; min-height: 89dvh;">
+    <div class="container" >
+      <!-- Topics Start -->
+           {%include 'base/topics_component.html' %}
+      <!-- Topics End -->
+
+      <!-- Room List Start -->
+      <div class="roomList" style=" padding: 20px; margin-top: 5px; border-radius: 5px; color: black;">
+        <div class="profile">
+          <div class="profile__avatar">
+            <div class="avatar avatar--large active">
+              <img src="{{user.avatar.url}}" />
+            </div>
+          </div>
+          <div class="profile__info" style="background-color: rgb(192, 187, 187);  border-radius: 10px; padding: 7px;">
+            <h3 style="color: white;" >{{user.name}}</h3>
+            <p style="color: white;">@{{user.email}}</p>
+            {% if request.user == user %}
+            <a href={% url 'update-user' %} class="btn btn--main btn--pill" style="color: white;">Edit Profile</a>
+            {% endif %}
+          </div>
+          <div class="profile__about">
+            <h3 style="font-family: 'Poppins'; font-weight: 600; color: rgb(150, 135, 135); width: 200px;">About</h3>
+            <p style="font-family:'Roboto'">
+            {{user.bio}}
+            </p>
+          </div>
+        </div>
+
+        <div class="roomList__header">
+          <div>
+            <h2 style="font-family: 'Poppins'; font-weight: 800; color: rgb(80, 76, 76); font-size: 20px; text-transform: lowercase; ">Study Rooms Hosted by {{user.name}}</a>
+            </h2>
+          </div>
+        </div >
+        <div style="display: flex; flex-direction: row; flex-wrap: wrap; width: 600px; gap: 10px;">{%include 'base/feed_component.html' %}</div>
+        
+      </div>
+      <!-- Room List End -->
+
+      <!-- Activities Start -->
+      {%include 'base/activity_component.html' %}
+      <!-- Activities End -->
+    </div>
+  </main>
+{%endblock content%}

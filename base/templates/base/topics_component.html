@@ -1,0 +1,39 @@
+<div class="topics" style="background-image: url('https://images.unsplash.com/photo-1614850523011-8f49ffc73908?q=80&w=1470&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'); opacity: 0.7; background-color:darkblue; padding: 15px; border-radius: 10px; margin-top: 120px; outline: white solid 0.1px; outline-offset: 2px;">
+  <div > 
+    <div class="topics__header" style="background-color: rgb(112, 112, 201); width: 100%; padding: 10px; border-radius: 7px;">
+    <h2 style="color: rgb(214, 204, 204); text-align: center; font-family: 'Poppins'; font-weight: 800; letter-spacing:1px; ">Browse Topics</h2>
+  </div>
+  <ul class="topics__list" >
+    <li >
+      <a href="{%url 'home'%}" class="active" style="padding: 2px; padding-left: 5px; border-radius: 5px; background-color: white; color: blue;"
+        >All <span style="background-color: white;">{{topics.count}}</span></a
+      >
+    </li>
+    {% for topic in topics %}
+    <li>
+      <a href="{% url 'home' %}?q={{topic.name}}" style="padding: 2px; padding-left: 5px; border-radius: 5px; background-color: white; color: blue;"
+        >{{topic.name}}<span  style="background-color: white;">{{topic.room_set.all.count}}</span></a
+      >
+    </li>
+    {% endfor %}
+  </ul>
+  <div style="text-align: center;"> <a
+    class="btn btn--link"
+    href="{% url 'topics' %}"
+    style="padding: 5px; padding-left: 15px; border-radius: 5px; background-color: white; color: blue; text-align: center;"
+  >
+    More
+    <svg
+      version="1.1"
+      xmlns="http://www.w3.org/2000/svg"
+      width="32"
+      height="32"
+      viewBox="0 0 32 32"
+    >
+      <title>chevron-down</title>
+      <path d="M16 21l-13-13h-3l16 16 16-16h-3l-13 13z"></path>
+    </svg>
+  </a></div>
+ </div>
+ 
+</div>
