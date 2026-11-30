@@ -35,7 +35,7 @@ studybud/
 ⚙️ Installation and Setup
 1. Clone the repository
 bash
-git clone YOUR-REPOSITORY-URL
+git clone https://github.com/SandeshPChhetri/studyBud.git
 cd studybud
 
 2. Create a virtual environment
